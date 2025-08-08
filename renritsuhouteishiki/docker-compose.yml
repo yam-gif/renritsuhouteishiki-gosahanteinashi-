@@ -1,0 +1,11 @@
+# docker-compose.yml
+name: renritsu   # ← これを追加（何でもOK、英数字/ハイフン/アンダースコア）
+
+services:
+  web:
+    build: .
+    volumes:
+      - ./:/var/www/html
+    ports:
+      - "2974:80"
+    command: ["apache2-foreground"]
